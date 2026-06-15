@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark" data-lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isroil Boqijonov — IT dasturchi </title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="dark"] {
+    --bg: #0a0e1a;
+    --bg2: #111827;
+    --bg3: #1a2235;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #0066cc;
+    --accent3: #ff6b35;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --glow: rgba(0, 212, 255, 0.15);
+    --card-bg: rgba(17, 24, 39, 0.8);
+  }
+  :root[data-theme="light"] {
+    --bg: #f0f4f8;
+    --bg2: #ffffff;
+    --bg3: #e8f0fe;
+    --border: #c7d2fe;
+    --accent: #0052cc;
+    --accent2: #0066cc;
+    --accent3: #e63946;
+    --text: #1e293b;
+    --text2: #475569;
+    --text3: #94a3b8;
+    --glow: rgba(0, 82, 204, 0.1);
+    --card-bg: rgba(255,255,255,0.95);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+    overflow-x: hidden;
+  }
+
+  /* Grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Navbar */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  [data-theme="light"] nav {
+    background: rgba(240, 244, 248, 0.9);
+  }
+
+  .nav-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+
+  .nav-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .lang-btn, .theme-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .lang-btn.active, .lang-btn:hover, .theme-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--glow);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 40px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+  }
+
+  .hero-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  .hero-name span {
+    color: var(--accent);
+  }
+
+  .hero-title {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--text2);
+    margin-bottom: 32px;
+    letter-spacing: 1px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.8;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 12px 24px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    transition: all 0.2s;
+    border-radius: 4px;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  .btn-secondary {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 12px 24px;
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    border-radius: 4px;
+  }
+  .btn-secondary:hover { background: var(--glow); }
+
+  /* Avatar */
+  .avatar-box {
+    position: relative;
+    text-align: center;
+  }
+
+  .avatar-frame {
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 20px;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: var(--bg3);
+  }
+
+  .avatar-frame::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent) 0%, transparent 50%);
+    opacity: 0.1;
+    z-index: 1;
+  }
+
+  .avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .avatar-icon {
+    font-size: 64px;
+    opacity: 0.6;
+  }
+
+  .avatar-upload-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: rgba(34, 197, 94, 0.05);
+  }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Sections */
+  .section {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    opacity: 0.7;
+  }
+
+  .section-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 1px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px var(--glow);
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .skill-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .skill-desc {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .skill-level {
+    margin-top: 16px;
+    height: 3px;
+    background: var(--bg3);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .skill-level-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* Tech stack */
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .tech-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    border-radius: 4px;
+    background: var(--card-bg);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tech-tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--glow);
+  }
+
+  /* Contact */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+    background: var(--glow);
+    transform: translateY(-2px);
+  }
+
+  .contact-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 32px;
+    border-top: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .hero { padding: 100px 20px 40px; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .avatar-box { order: -1; }
+    .avatar-frame { width: 180px; height: 180px; }
+    .section { padding: 40px 20px; }
+  }
+
+  /* Scanline effect */
+  .scanline {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,212,255,0.01) 2px,
+      rgba(0,212,255,0.01) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  [data-theme="light"] .scanline { display: none; }
+</style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">IB.DEV</div>
+  <div class="nav-controls">
+    <button class="lang-btn active" onclick="setLang('uz')" id="btn-uz">UZ</button>
+    <button class="lang-btn" onclick="setLang('ru')" id="btn-ru">RU</button>
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-toggle">☀️ LIGHT</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag" data-uz="Web dasturchi | IT mutaxassis" data-ru="Веб-разработчик | IT специалист">Web dasturchi | IT mutaxassis</div>
+      <h1 class="hero-name">Isroil<br><span>Boqijonov</span></h1>
+      <div class="hero-title" data-uz="Murodjon o'g'li" data-ru="Сын Муродджона" data-en="Son of Murodjon">Murodjon o'g'li</div>
+      <p class="hero-desc" data-uz="IT sohasida 2 yillik ish tajribam bor. Web dasturlash va biznes sohasini o'rganib, bilimlarimni kengaytirib bormoqdaman. Yangi bilimlarni tez o'zlashtiraman, mas'uliyatli va rivojlanishga intiluvchan insonman." data-ru="Имею 2 года опыта в IT-сфере. Изучаю веб-разработку и бизнес, постоянно расширяя свои знания. Быстро обучаюсь, ответственный и стремящийся к развитию человек.">
+        IT sohasida 2 yillik ish tajribam bor. Web dasturlash va biznes sohasini o'rganib, bilimlarimni kengaytirib bormoqdaman. Yangi bilimlarni tez o'zlashtiraman, mas'uliyatli va rivojlanishga intiluvchan insonman.
+      </p>
+      <div class="hero-links">
+        <a href="tel:+998507027127" class="btn-primary">📞 <span data-uz="Qo'ng'iroq" data-ru="Позвонить" data-en="Call">Qo'ng'iroq</span></a>
+        <a href="https://t.me/isroil_murodovich" target="_blank" class="btn-secondary">✈️ Telegram</a>
+      </div>
+    </div>
+
+    <div class="avatar-box">
+      <div class="avatar-frame" id="avatar-frame">
+        <img id="avatar-img" src="" alt="Isroil Boqijonov">
+        <div class="avatar-placeholder" id="avatar-placeholder">
+          <div class="avatar-icon">👤</div>
+          <div class="avatar-upload-hint" data-uz="RASM QO'YILADI" data-ru="ФОТО БУДЕТ ДОБАВЛЕНО" data-en="PHOTO COMING SOON">RASM QO'YILADI</div>
+        </div>
+      </div>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        <span data-uz="Ishga tayyor" data-ru="Готов к работе" data-en="Available for work">Ishga tayyor</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title" data-uz="KO'NIKMALAR" data-ru="НАВЫКИ" data-en="SKILLS">KO'NIKMALAR</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML / CSS</div>
+      <div class="skill-desc" data-uz="Zamonaviy va chiroyli web sahifalar yaratish" data-ru="Создание современных и красивых веб-страниц">Zamonaviy va chiroyli web sahifalar yaratish</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📜</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-desc" data-uz="Interaktiv va dinamik web ilovalar yaratish" data-ru="Создание интерактивных и динамических веб-приложений">Interaktiv va dinamik web ilovalar yaratish</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">React</div>
+      <div class="skill-desc" data-uz="Zamonaviy komponentli web ilovalar ishlab chiqish" data-ru="Разработка современных компонентных веб-приложений">Zamonaviy komponentli web ilovalar ishlab chiqish</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:65%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💼</div>
+      <div class="skill-name" data-uz="Biznes va loyiha boshqaruvi" data-ru="Бизнес и управление проектами">Biznes va loyiha boshqaruvi</div>
+      <div class="skill-desc" data-uz="Biznes sohasini o'rganish va loyihalarda samarali ishlash" data-ru="Изучение бизнеса и эффективная работа в проектах">Biznes sohasini o'rganish va loyihalarda samarali ishlash</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:55%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name" data-uz="Jamoa bilan ishlash" data-ru="Работа в команде">Jamoa bilan ishlash</div>
+      <div class="skill-desc" data-uz="2 yillik tajriba davomida jamoada samarali hamkorlik" data-ru="Эффективное сотрудничество в команде за 2 года опыта">2 yillik tajriba davomida jamoada samarali hamkorlik</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name" data-uz="Elektr montaji" data-ru="Электромонтаж">Elektr montaji</div>
+      <div class="skill-desc" data-uz="Yoritish tizimlari, boshqaruv qurilmalari va ulash bloklari" data-ru="Системы освещения, управляющие устройства и распределительные коробки">Yoritish tizimlari, boshqaruv qurilmalari va ulash bloklari</div>
+      <div class="skill-level"><div class="skill-level-fill" style="width:60%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title" data-uz="TEXNOLOGIYALAR" data-ru="ТЕХНОЛОГИИ" data-en="TECHNOLOGIES">TEXNOLOGIYALAR</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="tech-tags">
+    <div class="tech-tag">🌐 HTML5</div>
+    <div class="tech-tag">🎨 CSS3</div>
+    <div class="tech-tag">📜 JavaScript</div>
+    <div class="tech-tag">⚛️ React</div>
+    <div class="tech-tag">💼 Biznes</div>
+    <div class="tech-tag">🤝 Jamoa ishi</div>
+    <div class="tech-tag">⚡ Elektr montaji</div>
+    <div class="tech-tag">🇺🇿 O'zbek tili</div>
+    <div class="tech-tag">🇷🇺 Rus tili</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title" data-uz="BOG'LANISH" data-ru="КОНТАКТЫ" data-en="CONTACT">BOG'LANISH</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <a href="tel:+998507027127" class="contact-card">
+      <div class="contact-icon">📞</div>
+      <div>
+        <div class="contact-label" data-uz="Telefon" data-ru="Телефон" data-en="Phone">Telefon</div>
+        <div class="contact-value">+998 50 702 71 27</div>
+      </div>
+    </a>
+    <a href="https://t.me/isroil_murodovich" target="_blank" class="contact-card">
+      <div class="contact-icon">✈️</div>
+      <div>
+        <div class="contact-label">Telegram</div>
+        <div class="contact-value">@isroil_murodovich</div>
+      </div>
+    </a>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label" data-uz="Joylashuv" data-ru="Местоположение" data-en="Location">Joylashuv</div>
+        <div class="contact-value">Toshkent, O'zbekiston</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span data-uz="© 2025 Isroil Boqijonov — Barcha huquqlar himoyalangan" data-ru="© 2025 Исроил Боқижонов — Все права защищены" data-en="© 2025 Isroil Boqijonov — All rights reserved">© 2025 Isroil Boqijonov — Barcha huquqlar himoyalangan</span>
+</footer>
+
+<script>
+  // Language system
+  const langs = { uz: 'UZ', ru: 'RU', en: 'EN' };
+  let currentLang = 'uz';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.setAttribute('data-lang', lang);
+    
+    // Update all data-lang elements
+    document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    // Update button states
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('btn-' + lang).classList.add('active');
+  }
+
+  // Theme toggle
+  let isDark = true;
+  function toggleTheme() {
+    isDark = !isDark;
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    document.getElementById('theme-toggle').textContent = isDark ? '☀️ LIGHT' : '🌙 DARK';
+  }
+
+  // Init
+  setLang('uz');
+</script>
+</body>
+</html>
